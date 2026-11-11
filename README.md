@@ -85,6 +85,6 @@ results/                        outputs
 
 ## Citation
 
-If you use this code, please cite the paper (details to follow) and the
+If you use this code, please cite the paper ((https://arxiv.org/abs/2611.09429)) and the
 original method publications listed in each script header.
 (https://doi.org/10.5281/zenodo.23943773)
