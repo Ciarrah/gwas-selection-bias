@@ -29,7 +29,7 @@ mr_horse_slope <- function(beta_x, se_x, beta_y, se_y, use,
                            seed = 2025,
                            model_file = "5_correction-summary-level/mr_horse_model.jags") {
   if (!requireNamespace("rjags", quietly = TRUE))
-    stop("Install JAGS and the rjags package (see 0_install/install.R).")
+    stop("Install JAGS and the rjags package (see 0_install/Rpackages.R).")
 
   dat   <- list(N = sum(use), bx = beta_x[use], sx = se_x[use],
                 by = beta_y[use], sy = se_y[use])

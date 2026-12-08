@@ -54,7 +54,7 @@ jags_ok <- tryCatch({
 if (jags_ok) {
   message("JAGS found: MR-Horse adaptation scripts will run.")
 } else {
-  warning("JAGS not found. Install JAGS, then rerun install.R. ",
+  warning("JAGS not found. Install JAGS, then rerun Rpackages.R. ",
           "All other methods will still run.")
 }
 

@@ -36,7 +36,7 @@ source("1_functions/gwas_helpers.R")
 #'   (mean inverse Mills ratio coefficient across SNPs).
 heckman_gwas <- function(S, Y, G, sel_covar, out_covar = NULL, per_snp = TRUE) {
   if (!requireNamespace("sampleSelection", quietly = TRUE))
-    stop("Install the sampleSelection package (see 0_install/install.R).")
+    stop("Install the sampleSelection package (see 0_install/Rpackages.R).")
 
   Y_fill <- ifelse(S == 1, Y, 0)       # outcome is only used where S == 1
   base   <- data.frame(S = S, Y = Y_fill, sel_covar)

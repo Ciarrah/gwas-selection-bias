@@ -91,7 +91,7 @@ case_control_weights <- function(D, K) {
 smm_gwas <- function(Ymat, G, w, corstr = c("exchangeable", "independence")) {
   corstr <- match.arg(corstr)
   if (!requireNamespace("geepack", quietly = TRUE))
-    stop("Install the geepack package (see 0_install/install.R).")
+    stop("Install the geepack package (see 0_install/Rpackages.R).")
 
   Ymat <- as.matrix(Ymat)
   n <- nrow(Ymat)
