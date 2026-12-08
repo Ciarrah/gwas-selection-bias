@@ -33,7 +33,7 @@ Run everything from the repository root.
 
 ```r
 # 1. Install packages (once)
-source("0_install/install.R")
+source("0_install/Rpackages.R")
 
 # 2. Simulate a module (writes data/module_*.rds)
 source("2_simulations/a_participation.R")
