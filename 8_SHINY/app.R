@@ -26,11 +26,11 @@ read_brain = function(path_csv = "shiny_brain.csv", path_xlsx = "shiny_brain.xls
     
     sep = if (grepl(";", lines[1]) && !grepl(",", lines[1])) ";" else ","
     df = read.csv(text = lines, sep = sep, stringsAsFactors = FALSE,
-                   na.strings = c("NA", ""), check.names = FALSE)
+                  na.strings = c("NA", ""), check.names = FALSE)
     
   } else if (file.exists(path_xlsx) && requireNamespace("readxl", quietly = TRUE)) {
     df = as.data.frame(readxl::read_excel(path_xlsx, sheet = 1, na = c("NA", "")),
-                        stringsAsFactors = FALSE)
+                       stringsAsFactors = FALSE)
   } else {
     stop("Cannot find shiny_brain.csv (or shiny_brain.xlsx with the readxl package installed).")
   }
@@ -38,8 +38,8 @@ read_brain = function(path_csv = "shiny_brain.csv", path_xlsx = "shiny_brain.xls
   df[] = lapply(df, function(x) if (is.character(x)) trimws(x) else x)
   
   needed = c("Method", "Purpose", "Data_level", "Selection_form", "Required_inputs",
-              "Requirements", "Key_assumption", "Not_appropriate_when",
-              "Paper", "Repo_script", "Software_link", "Software_status")
+             "Requirements", "Key_assumption", "Not_appropriate_when",
+             "Paper", "Repo_script", "Software_link", "Software_status")
   missing = setdiff(needed, names(df))
   if (length(missing) > 0)
     stop("shiny_brain is missing columns: ", paste(missing, collapse = ", "))
@@ -48,6 +48,16 @@ read_brain = function(path_csv = "shiny_brain.csv", path_xlsx = "shiny_brain.xls
 }
 
 methods_db = read_brain()
+
+# -----------------------------------------------------------------------------
+# Repository links
+# REPO_REF can be a branch or a release tag (e.g. "v1.1.0") so that script
+# links match the archived code version.
+# -----------------------------------------------------------------------------
+REPO_URL   = "https://github.com/Ciarrah/gwas-selection-bias"
+REPO_REF   = "main"
+ZENODO_URL = "https://doi.org/10.5281/zenodo.23943773"
+ARXIV_URL  = "https://arxiv.org/abs/2611.09429"
 
 # -----------------------------------------------------------------------------
 # Lookup values (must match codes and labels used in shiny_brain)
@@ -67,10 +77,10 @@ input_labels = c(
 label_of = setNames(names(input_labels), input_labels)
 
 selection_forms = c("Non-representative participation",
-                     "Sex-differential participation",
-                     "Case-control secondary phenotype",
-                     "Index-event (progression among cases)",
-                     "Survival to recruitment")
+                    "Sex-differential participation",
+                    "Case-control secondary phenotype",
+                    "Index-event (progression among cases)",
+                    "Survival to recruitment")
 
 # -----------------------------------------------------------------------------
 # Helpers
@@ -81,6 +91,16 @@ make_links = function(x, label = "Link") {
   links = links[grepl("^https?://", links)]
   if (length(links) == 0) return(HTML("—"))
   HTML(paste0('<a href="', links, '" target="_blank">', label, "</a>", collapse = " | "))
+}
+
+# Repo_script holds repository-relative paths, separated by spaces;
+# each becomes a link labelled with its file name
+script_links = function(x) {
+  if (is.na(x) || trimws(x) == "" || toupper(trimws(x)) == "NA") return(HTML("—"))
+  paths = unlist(strsplit(trimws(x), "\\s+"))
+  urls  = paste0(REPO_URL, "/blob/", REPO_REF, "/", paths)
+  HTML(paste0('<a href="', urls, '" target="_blank">', basename(paths), "</a>",
+              collapse = " | "))
 }
 
 # Required_inputs: ";" = needs all of these, "|" = needs any one of these
@@ -138,8 +158,10 @@ ui = fluidPage(
       uiOutput("method_table"),
       hr(),
       tags$p(HTML(paste0(
-        "Companion to <em>Navigating Selection Bias in Genome-Wide Association Studies</em>. ",
-        'Code and worked examples: <a href="[GitHub URL]" target="_blank">GitHub repository</a>.'
+        'Companion to <a href="', ARXIV_URL, '" target="_blank"><em>Navigating Selection Bias ',
+        'in Genome-Wide Association Studies</em></a> (arXiv preprint). ',
+        'Code and worked examples: <a href="', REPO_URL, '" target="_blank">GitHub repository</a> ',
+        '(archived at <a href="', ZENODO_URL, '" target="_blank">Zenodo</a>).'
       ))),
       tags$p(HTML("Created by <strong>Ciarrah Jane Shannon Barry</strong>."),
              style = "font-size: 0.9em; color: #555;")
@@ -181,6 +203,13 @@ server = function(input, output) {
           "Summary-level options for non-representative participation are limited and ",
           "require a participation GWAS or sex-stratified results.")))
       
+      if (input$purpose == "Corrective" && input$data_level == "Individual" &&
+          input$selection_form %in% c("Not sure", "Case-control secondary phenotype"))
+        notes = c(notes, list(tags$p(
+          "For secondary phenotypes in case-control samples, IPW and the scaled marginal ",
+          "model weight by the known sampling fractions; SPREG models the case-control ",
+          "sampling through a retrospective likelihood.")))
+      
       if (input$purpose == "Diagnostic")
         notes = c(notes, list(tags$p(
           "No single diagnostic is conclusive; use several in combination.")))
@@ -217,13 +246,13 @@ server = function(input, output) {
           tags$td(df$Not_appropriate_when[i]),
           tags$td(need),
           tags$td(make_links(df$Paper[i], "Paper")),
-          tags$td(make_links(df$Repo_script[i], "Script")),
+          tags$td(script_links(df$Repo_script[i])),
           tags$td(make_links(df$Software_link[i], "Software"))
         )
       })
       
       headers = c("Method", "Selection addressed", "Requires", "Key assumption",
-                   "Not appropriate when", "You still need", "Paper", "Repository", "Software")
+                  "Not appropriate when", "You still need", "Paper", "Repository", "Software")
       
       tags$table(
         class = "table table-striped table-hover",
@@ -239,4 +268,4 @@ server = function(input, output) {
 # -----------------------------------------------------------------------------
 shinyApp(ui = ui, server = server)
 
-## To redeploy: unlink("rsconnect", recursive = TRUE); rsconnect::deployApp()
+unlink("rsconnect", recursive = TRUE); rsconnect::deployApp()
