@@ -8,4 +8,4 @@ data/
 *.Rproj
 vignette_sources/*_cache/
 8_SHINY/rsconnect/
-.DS_Store.
+.DS_Store
