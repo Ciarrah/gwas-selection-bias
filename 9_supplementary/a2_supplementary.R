@@ -128,7 +128,7 @@ ipw_weights_out = rbind(
   weight_summary(w_tr99, "truncated at 1st/99th percentiles"),
   weight_summary(w_tr95, "truncated at 5th/95th percentiles")
 )
-write.csv(ipw_weights_out, paste0(dir, "a2_ipw_weights.csv"), row.names = FALSE)
+write.csv(ipw_weights_out, paste0(directory, "a2_ipw_weights.csv"), row.names = FALSE)
 
 ipw_out = rbind(
   summarise_fit(run_gwas(p$Y[sel], d$G[sel, ]), d$truth, d$groups,
@@ -140,7 +140,7 @@ ipw_out = rbind(
   summarise_fit(ipw_gwas(p$Y[sel], d$G[sel, ], w_tr95), d$truth, d$groups,
                 "IPW, truncated 5th/95th", "total")
 )
-write.csv(ipw_out, paste0(dir, "a2_ipw_truncation.csv"), row.names = FALSE)
+write.csv(ipw_out, paste0(directory, "a2_ipw_truncation.csv"), row.names = FALSE)
 
 print(ipw_weights_out, row.names = FALSE, digits = 3)
 print(ipw_out[ipw_out$snp_group == "Y_snps", ], row.names = FALSE, digits = 3)
