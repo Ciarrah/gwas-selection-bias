@@ -107,7 +107,7 @@ w_norm  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")])               # x mean(S
 w_tr99  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], truncate = c(0.01, 0.99))
 w_tr95  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], truncate = c(0.05, 0.95))
 
-# Multiplying every weight by mean(S) ("stabilised" in ipw.R) leaves the
+# Multiplying every weight by mean(S) ("normalise" in ipw.R) leaves the
 # effective sample size and the estimates unchanged
 stopifnot(isTRUE(all.equal(attr(w_raw, "ess"), attr(w_norm, "ess"))))
 
