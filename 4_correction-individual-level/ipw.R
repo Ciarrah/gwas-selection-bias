@@ -6,7 +6,7 @@
 #   1. A selection model predicts each person's probability of being in the
 #      sample from measured covariates (fitted where non-participants'
 #      covariates are known: a sampling frame, or a stacked reference sample).
-#   2. Participants are weighted by the (stabilised) inverse of that probability.
+#   2. Participants are weighted by the normalised inverse of that probability.
 #   3. The GWAS is run with these weights and robust standard errors.
 #   Corrects selection on measured covariates (a1), not on the outcome (a2).
 #
@@ -29,12 +29,12 @@ source("1_functions/gwas_helpers.R")
 #' @param S 0/1 selection indicator for everyone in the sampling frame.
 #' @param covar Data frame of selection predictors (same rows as S).
 #' @param link "probit" or "logit".
-#' @param stabilise Multiply by the marginal selection probability.
+#' @param normalise Multiply by the marginal selection probability.
 #' @param truncate Optional quantiles to truncate weights at, e.g. c(0.01, 0.99).
 #' @return Weights for selected individuals (S == 1), with attributes
 #'   "p_hat" (all individuals), "ess" (effective sample size), "model".
 ipw_weights <- function(S, covar, link = c("probit", "logit"),
-                        stabilise = TRUE, truncate = NULL) {
+                        normalise = TRUE, truncate = NULL) {
   link  <- match.arg(link)
   dat   <- data.frame(S = S, covar)
   fit   <- stats::glm(S ~ ., data = dat, family = stats::binomial(link = link))
