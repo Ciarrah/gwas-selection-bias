@@ -99,18 +99,6 @@ run_gwas <- function(y, G, covar = NULL, weights = NULL,
 #'
 #' @param p Vector of association p-values.
 #' @return Median chi-square statistic divided by its expected value under
-#'   the null (0.4549 for 1 df); NA if no p-values are supplied.
-genomic_lambda <- function(p) {
-  p <- p[!is.na(p)]
-  if (length(p) == 0) return(NA_real_)
-  stats::median(stats::qchisq(p, df = 1, lower.tail = FALSE)) /
-    stats::qchisq(0.5, df = 1)
-}
-
-#' Genomic inflation factor (lambda)
-#'
-#' @param p Vector of association p-values.
-#' @return Median chi-square statistic divided by its expected value under
 #'   the null (0.4549 for 1 df).
 genomic_lambda <- function(p) {
   p <- p[!is.na(p)]
