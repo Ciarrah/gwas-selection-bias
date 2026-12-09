@@ -1,5 +1,5 @@
 # =============================================================================
-# a2_sensitivity.R
+# sensitivity analyses for supplement
 # Supplementary analyses for the worked example (module a, scenario a2)
 # Run with the working directory at the repository root.
 #
@@ -23,7 +23,7 @@
 #         9_supplementary/a2_ipw_weights.csv
 #         9_supplementary/a2_ipw_truncation.csv
 # =============================================================================
-# dir=results_location
+# directory=results_location
 source("1_functions/gwas_helpers.R")
 source("4_correction-individual-level/ipw.R")
 source("4_correction-individual-level/heckman.R")
@@ -92,7 +92,7 @@ for (sc in names(scenarios)) {
 }
 
 hk_out = do.call(rbind, hk_results)
-write.csv(hk_out, paste0(dir, "a2_heckman_sensitivity.csv"), row.names = FALSE)
+write.csv(hk_out, paste0(directory, "a2_heckman_sensitivity.csv"), row.names = FALSE)
 
 # =============================================================================
 # 2. IPW weights and truncation (scenario a2, i.e., Figure 3)
