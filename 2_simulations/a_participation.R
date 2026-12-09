@@ -35,7 +35,8 @@ params_a <- list(
   g_z        = 0.80,   # effect of Z on selection (probit scale)
   g_e        = 0.60,   # effect of E on selection
   g_y        = 0.60,   # effect of Y on selection (a2 only)
-  rate       = 0.30    # target response rate
+  rate       = 0.30,   # target response rate
+  y_error    = "normal" # outcome error: normal (main), skewed (SA)
 )
 
 simulate_a <- function(params = params_a, seed = 97) {
@@ -61,8 +62,15 @@ simulate_a <- function(params = params_a, seed = 97) {
   U     <- rnorm(params$n)
   E     <- rnorm(params$n)
 
-  Y <- genetic_score(G, b_y) + params$b_zy * Z + params$b_uy * U +
-       rnorm(params$n, sd = sqrt(1 - params$h2_y))
+  # Outcome error: normal by default. "skewed" uses a centred, rescaled
+  # chi-square(2) with the same variance (skewness 2), used only in
+  # a2_sensitivity.R to misspecify the Heckman model.
+  if (identical(params$y_error, "skewed")) {
+    eps_y <- (rchisq(params$n, df = 2) - 2) / 2 * sqrt(1 - params$h2_y)
+  } else {
+    eps_y <- rnorm(params$n, sd = sqrt(1 - params$h2_y))
+  }
+  Y <- genetic_score(G, b_y) + params$b_zy * Z + params$b_uy * U + eps_y
 
   # Negative control: no genetic effects; shares non-genetic causes with Z and Y
   N <- 0.5 * eps_z + 0.5 * U + rnorm(params$n, sd = sqrt(0.5))
