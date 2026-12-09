@@ -282,11 +282,12 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
 
 ![](../vignette_sources/a_participation_files/figure-gfm/summary-figure-1.png)<!-- -->
 
-Points on the dashed line are unbiased. Under selection on measured
-factors (a1), IPW restores the Z-acting SNPs to the line. Under
-selection on the outcome (a2), Heckman with the SNP in the selection
-equation recovers the direct effects, provided an exclusion variable (E)
-is available.
+Points on the dashed line agree with the true effects. In this simulated
+dataset, under selection on measured factors (a1), IPW brings the
+Z-acting SNPs back to the line. Under selection on the outcome (a2),
+Heckman with the SNP in the selection equation gives estimates close to
+the direct effects, with a strong exclusion variable (E) and normal
+errors; see 9_supplementary/a2_supplementary.R for weaker conditions.
 
 ``` r
 sessionInfo()

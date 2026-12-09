@@ -212,11 +212,11 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
 
 ![](../vignette_sources/d_sex_differential_files/figure-gfm/summary-figure-1.png)<!-- -->
 
-Points on the dashed line are unbiased. When participation is rare,
-pooling men and women pulls participation SNPs away from zero and
-distorts Y-acting SNPs, and stratification restores them. When
-participation is common, some participation SNPs remain off the line
-after stratification.
+Points on the dashed line agree with the true effects. When
+participation is rare, pooling men and women pulls participation SNPs
+away from zero and distorts Y-acting SNPs, and stratification restores
+them. When participation is common, some participation SNPs remain off
+the line after stratification.
 
 ``` r
 sessionInfo()

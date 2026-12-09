@@ -84,9 +84,7 @@ knitr::kable(rbind(
 )[, cols], digits = 3, row.names = FALSE)
 ```
 
-The proxy estimates are unbiased in every SNP group, but less precise: the
-proxy carries half the genetic signal, so its standard errors are about twice
-as large.
+In this simulated dataset the proxy estimates agree with the true effects in every SNP group, but are less precise: the proxy carries half the genetic signal, so its standard errors are about twice as large.
 
 A SNP whose own-outcome estimate differs from its proxy estimate indicates
 selection on the participant's outcome.
@@ -135,7 +133,7 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
   theme_bw()
 ```
 
-Points on the dashed line are unbiased. Among survivors, survival-only SNPs
+Points on the dashed line agree with the true effects. Among survivors, survival-only SNPs
 (true effect 0) move away from zero. Their parental proxy estimates return to
 the line, with more scatter.
 

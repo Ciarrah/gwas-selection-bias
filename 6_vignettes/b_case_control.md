@@ -184,11 +184,11 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
 
 ![](../vignette_sources/b_case_control_files/figure-gfm/summary-figure-1.png)<!-- -->
 
-Points on the dashed line are unbiased. In the naive analysis,
-disease-only SNPs (true effect 0) spread away from zero. Weighting by
-the known sampling fractions brings them back, and the scaled marginal
-model does so with the smallest errors by pooling the two secondary
-phenotypes.
+Points on the dashed line agree with the true effects. In the naive
+analysis, disease-only SNPs (true effect 0) spread away from zero.
+Weighting by the known sampling fractions brings them back, and the
+scaled marginal model does so with the smallest errors by pooling the
+two secondary phenotypes.
 
 ``` r
 sessionInfo()

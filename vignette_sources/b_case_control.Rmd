@@ -147,7 +147,7 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
   theme_bw()
 ```
 
-Points on the dashed line are unbiased. In the naive analysis, disease-only
+Points on the dashed line agree with the true effects. In the naive analysis, disease-only
 SNPs (true effect 0) spread away from zero. Weighting by the known sampling
 fractions brings them back, and the scaled marginal model does so with the
 smallest errors by pooling the two secondary phenotypes.

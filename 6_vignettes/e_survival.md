@@ -116,9 +116,9 @@ knitr::kable(rbind(
 | survivors, parental proxy | both | 0.024 | 0.032 | 0.900 | 0.65 | NaN |
 | survivors, parental proxy | null | 0.031 | 0.040 | 0.950 | NaN | 0.050 |
 
-The proxy estimates are unbiased in every SNP group, but less precise:
-the proxy carries half the genetic signal, so its standard errors are
-about twice as large.
+In this simulated dataset the proxy estimates agree with the true
+effects in every SNP group, but are less precise: the proxy carries half
+the genetic signal, so its standard errors are about twice as large.
 
 A SNP whose own-outcome estimate differs from its proxy estimate
 indicates selection on the participant’s outcome.
@@ -177,9 +177,9 @@ ggplot(plot_df, aes(truth, beta, colour = snp_group)) +
 
 ![](../vignette_sources/e_survival_files/figure-gfm/summary-figure-1.png)<!-- -->
 
-Points on the dashed line are unbiased. Among survivors, survival-only
-SNPs (true effect 0) move away from zero. Their parental proxy estimates
-return to the line, with more scatter.
+Points on the dashed line agree with the true effects. Among survivors,
+survival-only SNPs (true effect 0) move away from zero. Their parental
+proxy estimates return to the line, with more scatter.
 
 ``` r
 sessionInfo()
