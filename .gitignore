@@ -8,4 +8,5 @@ data/
 *.Rproj
 vignette_sources/*_cache/
 8_SHINY/rsconnect/
-.DS_Store5_correction-summary-level/mr_horse_model.jags
+.DS_Store
+5_correction-summary-level/mr_horse_model.jags
