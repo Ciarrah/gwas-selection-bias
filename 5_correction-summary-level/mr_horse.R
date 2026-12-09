@@ -2,17 +2,32 @@
 # mr_horse.R
 # Correction (summary-level): MR-Horse adapted for index event bias
 #
-# Bayesian model (mr_horse_model.jags) fitted with rjags. The collider slope
-# theta is estimated allowing sparse direct effects on progression (horseshoe)
-# that may be correlated with incidence effects (rho ~ 2*Beta(3,1) - 1).
-# Adjusted effect = beta_Y - theta * beta_X, as for DHO and Slope-Hunter.
+# Bayesian model fitted with rjags. The collider slope theta is estimated
+# allowing sparse direct effects on progression (horseshoe prior) that may be
+# correlated with incidence effects (rho = 2r - 1, r ~ Beta(3, 1)).
+# Adjusted effect = beta_Y - theta * beta_X, as for DHO and Slope-Hunter:
+# a plug-in correction using the posterior mean of theta, with a delta-method
+# SE that includes the posterior SD of theta. Direct effects (alpha) are not
+# extracted from the posterior.
 #
-# Model code follows Grant and Burgess (aj-grant/mrhorse); prior on rho as
-# adapted by Donovan et al. Requires JAGS (https://mcmc-jags.sourceforge.io).
+# ---- JAGS model: not included; create it before running --------------------
+# The model is the MR-Horse model of Grant and Burgess (2024), with the prior
+# on rho changed as in Donovan et al. (2025). It is not distributed here.
+# To create 5_correction-summary-level/mr_horse_model.jags:
+#   1. Open mr_horse.R in https://github.com/aj-grant/mrhorse at commit
+#      1b75dd8d1cf5eed107d1b82e17f0734b1815e65a (17 April 2025).
+#   2. Copy the body of the function mr_horse_model() (the univariable model)
+#      into a new text file, wrapped in: model { ... }
+#   3. Change the prior on r from dbeta(10, 10) to dbeta(3, 1)
+#      (Donovan et al. 2025). This is the only change to the model.
+#   4. Convert R2jags syntax to plain JAGS: replace "=" with "<-" and
+#      ";T(" with " T(" (truncation).
+#   5. Save as 5_correction-summary-level/mr_horse_model.jags.
+# JAGS itself must also be installed: https://mcmc-jags.sourceforge.io
 #
-# References: Grant and Burgess (2024) Am J Hum Genet; Donovan et al.
+# References: Grant AJ, Burgess S (2024) Am J Hum Genet 111:165-180;
+#             Donovan K et al. (2025) Eur J Hum Genet 33:1677-1683.
 # =============================================================================
-
 source("1_functions/gwas_helpers.R")
 
 #' Estimate the collider slope with MR-Horse
@@ -24,18 +39,16 @@ source("1_functions/gwas_helpers.R")
 #' @param seed Base RNG seed (chain k uses seed + k).
 #' @param model_file Path to the JAGS model.
 #' @return List: b (posterior mean), se (posterior SD), ci, rhat, n_snps, samples.
-mr_horse_slope <- function(beta_x, se_x, beta_y, se_y, use,
-                           n_iter = 10000, n_burnin = 10000, n_chains = 3,
-                           seed = 2025,
-                           model_file = "5_correction-summary-level/mr_horse_model.jags") {
-  if (!requireNamespace("rjags", quietly = TRUE))
-    stop("Install JAGS and the rjags package (see 0_install/Rpackages.R).")
+if (!requireNamespace("rjags", quietly = TRUE))
+  stop("Install JAGS and the rjags package (see 0_install/Rpackages.R).")
+if (!file.exists(model_file))
+  stop("JAGS model not found: ", model_file,
+       ". See the header of 5_correction-summary-level/mr_horse.R for how to create it.")
 
-  dat   <- list(N = sum(use), bx = beta_x[use], sx = se_x[use],
-                by = beta_y[use], sy = se_y[use])
-  inits <- lapply(seq_len(n_chains), function(k)
-    list(.RNG.name = "base::Mersenne-Twister", .RNG.seed = seed + k))
-
+dat   <- list(N = sum(use), bx = beta_x[use], sx = se_x[use],
+              by = beta_y[use], sy = se_y[use])
+inits <- lapply(seq_len(n_chains), function(k)
+  list(.RNG.name = "base::Mersenne-Twister", .RNG.seed = seed + k))
   jm <- rjags::jags.model(model_file, data = dat, inits = inits,
                           n.chains = n_chains, quiet = TRUE)
   stats::update(jm, n_burnin, progress.bar = "none")
