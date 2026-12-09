@@ -81,6 +81,7 @@ entirely in R (`ipw.R`).
 7_figures/                      code for Figures 1 and 2
 8_shiny/                        method-selection app
 results/                        outputs
+9_supplementary/                code for worked example
 ```
 
 ## Citation
