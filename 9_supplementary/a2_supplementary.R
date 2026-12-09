@@ -102,7 +102,7 @@ d   = readRDS("data/module_a.rds")
 p   = d$pheno
 sel = p$S_a2 == 1
 
-w_raw   = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], stabilise = FALSE)
+w_raw   = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], normalise = FALSE)
 w_norm  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")])               # x mean(S)
 w_tr99  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], truncate = c(0.01, 0.99))
 w_tr95  = ipw_weights(p$S_a2, covar = p[, c("Z", "E")], truncate = c(0.05, 0.95))

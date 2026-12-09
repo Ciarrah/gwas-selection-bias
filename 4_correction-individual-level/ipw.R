@@ -41,7 +41,7 @@ ipw_weights <- function(S, covar, link = c("probit", "logit"),
   p_hat <- stats::fitted(fit)
 
   w <- 1 / p_hat[S == 1]
-  if (stabilise) w <- w * mean(S)
+  if (normalise) w <- w * mean(S)
   if (!is.null(truncate)) {
     q <- stats::quantile(w, truncate)
     w <- pmin(pmax(w, q[1]), q[2])
