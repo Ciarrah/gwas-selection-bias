@@ -79,8 +79,9 @@ case_control_weights <- function(D, K) {
 #' Scaled marginal model (IPW-weighted GEE) for several secondary phenotypes
 #'
 #' Each phenotype is standardised using weighted (population-representative)
-#' means and SDs; a common SNP effect alpha is estimated across phenotypes,
-#' with phenotype-specific intercepts, weighted GEE and robust SEs.
+#' means the SDs are then treated as fixed, a simplification of the joint estimation
+#' of scale parameters in Schifano et al. (2013), with negligible effect when
+#' SNP effects are small and samples large;
 #'
 #' @param Ymat Matrix or data frame of secondary phenotypes (n x M).
 #' @param G Genotype matrix (n x m).
