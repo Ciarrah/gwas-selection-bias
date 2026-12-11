@@ -38,7 +38,7 @@ digraph fig2 {
   bY [label = "Y", pos = "6.2,2.2!"]
   bD [label = "D", shape = box, pos = "5.3,1.0!", fillcolor = "#F2F2F2", penwidth = 1.8]
   bG -> bY; bG -> bD; bY -> bD
-  bG -> bY [dir = none, style = dashed, color = "#B35900"]
+  bG:s -> bY:s [dir = none, style = dashed, color = "#B35900"]
 
   // ---------- (c) Index event: progression among cases (module c) ----------
   tc [shape = plaintext, fixedsize = false, style = "", label = "(c) Index event: progression among cases", pos = "9.2,3.0!"]
