@@ -3,8 +3,9 @@
 # Diagnostic: GWAS of participation (selected vs not selected)
 #
 # Identifies SNPs associated with study inclusion. An excess of associated
-# SNPs relative to the null expectation indicates genetic selection, which
-# will distort SNP-trait associations among participants.
+# SNPs relative to the null expectation indicates genetic selection. It does
+# not show the size or direction of bias for any particular SNP-trait
+# association, which depends on how the trait relates to participation.
 #
 # Three versions:
 #   1. Participation indicator available (e.g. register linkage): logistic
