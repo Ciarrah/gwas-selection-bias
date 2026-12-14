@@ -38,7 +38,7 @@ read_brain = function(path_csv = "shiny_brain.csv", path_xlsx = "shiny_brain.xls
   df[] = lapply(df, function(x) if (is.character(x)) trimws(x) else x)
   
   needed = c("Method", "Purpose", "Data_level", "Selection_form", "Required_inputs",
-             "Requirements", "Key_assumption", "Not_appropriate_when",
+             "Requirements", "Key_assumption", "Not_appropriate_when", "Estimand",
              "Paper", "Repo_script", "Software_link", "Software_status")
   missing = setdiff(needed, names(df))
   if (length(missing) > 0)
@@ -55,7 +55,7 @@ methods_db = read_brain()
 # links match the archived code version.
 # -----------------------------------------------------------------------------
 REPO_URL   = "https://github.com/Ciarrah/gwas-selection-bias"
-REPO_REF   = "main"
+REPO_REF   = "v1.1.0"
 ZENODO_URL = "https://doi.org/10.5281/zenodo.23943773"
 ARXIV_URL  = "https://arxiv.org/abs/2611.09429"
 
@@ -240,6 +240,7 @@ server = function(input, output) {
         
         tags$tr(
           tags$td(tags$strong(df$Method[i])),
+          tags$td(df$Estimand[i]),
           tags$td(df$Selection_form[i]),
           tags$td(df$Requirements[i]),
           tags$td(df$Key_assumption[i]),
@@ -251,7 +252,7 @@ server = function(input, output) {
         )
       })
       
-      headers = c("Method", "Selection addressed", "Requires", "Key assumption",
+      headers = c("Method", "Estimand", "Selection addressed", "Requires", "Key assumption",
                   "Not appropriate when", "You still need", "Paper", "Repository", "Software")
       
       tags$table(
@@ -268,4 +269,4 @@ server = function(input, output) {
 # -----------------------------------------------------------------------------
 shinyApp(ui = ui, server = server)
 
-unlink("rsconnect", recursive = TRUE); rsconnect::deployApp()
+## To redeploy: unlink("rsconnect", recursive = TRUE); rsconnect::deployApp()
